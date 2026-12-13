@@ -121,5 +121,91 @@
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "git",
+            "url": "https://github.com/samriqobth/ai.git",
+            "only": [
+                "fleetbase/ai"
+            ]
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/samriqobth/core-api.git",
+            "only": [
+                "fleetbase/core-api"
+            ]
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/samriqobth/countries.git",
+            "only": [
+                "fleetbase/countries"
+            ]
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/samriqobth/customer-portal.git",
+            "only": [
+                "fleetbase/customer-portal-api"
+            ]
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/samriqobth/fleetops.git",
+            "only": [
+                "fleetbase/fleetops-api"
+            ]
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/samriqobth/laravel-mysql-spatial.git",
+            "only": [
+                "fleetbase/laravel-mysql-spatial"
+            ]
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/samriqobth/ledger.git",
+            "only": [
+                "fleetbase/ledger-api"
+            ]
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/samriqobth/registry-bridge.git",
+            "only": [
+                "fleetbase/registry-bridge"
+            ]
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/samriqobth/storefront.git",
+            "only": [
+                "fleetbase/storefront-api"
+            ]
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/samriqobth/laravel-twilio.git",
+            "only": [
+                "fleetbase/twilio"
+            ]
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/samriqobth/valhalla.git",
+            "only": [
+                "fleetbase/valhalla-api"
+            ]
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/samriqobth/vroom.git",
+            "only": [
+                "fleetbase/vroom-api"
+            ]
+        }
+    ]
 }
