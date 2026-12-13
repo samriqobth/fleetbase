@@ -37,3 +37,22 @@ api/storage/logs/*.log
 # generated from the host's core would otherwise be copied over the image's by COPY ./api.
 api/extensions/vendor
 api/extensions/core-platform
+
+# Local configuration and credentials never belong in the build context.
+**/.env
+**/.env.*
+!**/.env.example
+**/auth.json
+**/composer-auth.json
+**/.composer
+**/.npmrc
+**/.ssh
+**/.git
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/node_modules
+api/bootstrap/cache/*.php
+api/storage/framework/sessions/*
+api/storage/framework/views/*

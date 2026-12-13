@@ -80,7 +80,7 @@ jobs:
           docker build \
             --file docker/Dockerfile \
             --target app-release \
-            --build-arg GITHUB_AUTH_KEY="$GITHUB_AUTH_TOKEN" \
+            --secret id=github_token,env=GITHUB_AUTH_TOKEN \
             --tag "$FLEETBASE_API_IMAGE" \
             .
 
