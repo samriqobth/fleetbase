@@ -183,7 +183,7 @@ RUN chmod -R 755 /fleetbase/api/storage
 # `registry_token`, the one the extensions install uses. --strict fails the build when an extension has no
 # ready-built console files, rather than shipping an image without its console half.
 ARG REGISTRY_FETCH_ENGINES=false
-RUN --mount=type=secret,id=registry_token,mode=0444,required=false \
+RUN --mount=type=secret,id=registry_token,uid=33,mode=0400 \
   if [ "$REGISTRY_FETCH_ENGINES" = "true" ]; then \
     if [ -z "$REGISTRY_SERVICE_URL" ]; then unset REGISTRY_SERVICE_URL; fi; \
     su www-data -s /bin/sh -c 'if [ -s /run/secrets/registry_token ]; then REGISTRY_INSTANCE_TOKEN="$(cat /run/secrets/registry_token)"; export REGISTRY_INSTANCE_TOKEN; fi; php artisan registry:fetch-engines --strict'; \
