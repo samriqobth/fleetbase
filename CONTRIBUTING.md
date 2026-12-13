@@ -1,3 +1,11 @@
+# Contributing to BTHWANI
+
+Start with the current [engineering instructions](AGENTS.md), [product direction](docs/PRODUCT.md) and [development procedures](docs/DEVELOPMENT.md). Work in the [owning BTHWANI repository](https://github.com/orgs/samriqobth/repositories), reuse the existing issue or pull request when applicable, and record the relevant acceptance evidence. Ordinary public bugs and feature requests belong in the owning repository; report sensitive issues privately as described in [SECURITY.md](SECURITY.md). Do not send BTHWANI work, private findings, or credentials to upstream services as routine development.
+
+The original Fleetbase contribution guidance is retained below for upstream contributions and provenance. Its contact details and workflow references are not BTHWANI delivery instructions. Preserve all applicable license terms and notices; see [LICENSE.md](LICENSE.md).
+
+---
+
 # Contributing to Fleetbase
 We love your input! We want to make contributing to this project as easy and transparent as possible, whether it's:
 
