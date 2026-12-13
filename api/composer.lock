@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "06b8f1cb5f24d090f6e0c186e82b24f0",
+    "content-hash": "08aa5f1ff52e6c905a3dba0a9bd776c4",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -2060,14 +2060,8 @@
             "version": "0.1.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/ai.git",
+                "url": "https://github.com/samriqobth/ai.git",
                 "reference": "ed48e0c2c4837e48894642766de654f081911421"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/ai/zipball/ed48e0c2c4837e48894642766de654f081911421",
-                "reference": "ed48e0c2c4837e48894642766de654f081911421",
-                "shasum": ""
             },
             "require": {
                 "fleetbase/core-api": "^2.0",
@@ -2126,14 +2120,8 @@
             "version": "2.0.8",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/core-api.git",
+                "url": "https://github.com/samriqobth/core-api.git",
                 "reference": "7e06d9c47c8ea7fc0a12c7858be93df46d2dcc04"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/core-api/zipball/7e06d9c47c8ea7fc0a12c7858be93df46d2dcc04",
-                "reference": "7e06d9c47c8ea7fc0a12c7858be93df46d2dcc04",
-                "shasum": ""
             },
             "require": {
                 "aaronfrancis/fast-paginate": "^2.0",
@@ -2241,14 +2229,8 @@
             "version": "0.9.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/countries.git",
+                "url": "https://github.com/samriqobth/countries.git",
                 "reference": "312bc7650d42a7a0064eb306d60c2024c28b9068"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/countries/zipball/312bc7650d42a7a0064eb306d60c2024c28b9068",
-                "reference": "312bc7650d42a7a0064eb306d60c2024c28b9068",
-                "shasum": ""
             },
             "require": {
                 "colinodell/json5": "^1.0|^2.0",
@@ -2307,14 +2289,8 @@
             "version": "0.1.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/customer-portal.git",
+                "url": "https://github.com/samriqobth/customer-portal.git",
                 "reference": "13d0e941197d003d4e894e93f41fdb41a0cd67c7"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/customer-portal/zipball/13d0e941197d003d4e894e93f41fdb41a0cd67c7",
-                "reference": "13d0e941197d003d4e894e93f41fdb41a0cd67c7",
-                "shasum": ""
             },
             "require": {
                 "fleetbase/core-api": "^2.0",
@@ -2376,14 +2352,8 @@
             "version": "0.7.5",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/fleetops.git",
+                "url": "https://github.com/samriqobth/fleetops.git",
                 "reference": "a672cd15f38199ae8f32e392a54e08c24999613f"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/fleetops/zipball/a672cd15f38199ae8f32e392a54e08c24999613f",
-                "reference": "a672cd15f38199ae8f32e392a54e08c24999613f",
-                "shasum": ""
             },
             "require": {
                 "barryvdh/laravel-dompdf": "^3.1",
@@ -2469,14 +2439,8 @@
             "version": "2.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/laravel-mysql-spatial.git",
+                "url": "https://github.com/samriqobth/laravel-mysql-spatial.git",
                 "reference": "918140ddec5c5f4cc1b5b57411f1497a44e50494"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/laravel-mysql-spatial/zipball/918140ddec5c5f4cc1b5b57411f1497a44e50494",
-                "reference": "918140ddec5c5f4cc1b5b57411f1497a44e50494",
-                "shasum": ""
             },
             "require": {
                 "ext-json": "*",
@@ -2534,14 +2498,8 @@
             "version": "0.1.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/ledger.git",
+                "url": "https://github.com/samriqobth/ledger.git",
                 "reference": "a2621691315e45a962f794b2939fea5ef6900d65"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/ledger/zipball/a2621691315e45a962f794b2939fea5ef6900d65",
-                "reference": "a2621691315e45a962f794b2939fea5ef6900d65",
-                "shasum": ""
             },
             "require": {
                 "fleetbase/core-api": "^2.0",
@@ -2612,14 +2570,8 @@
             "version": "0.5.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/registry-bridge.git",
+                "url": "https://github.com/samriqobth/registry-bridge.git",
                 "reference": "86db1f8131d7d993c3161ffc8d32d453f7a1bb4d"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/registry-bridge/zipball/86db1f8131d7d993c3161ffc8d32d453f7a1bb4d",
-                "reference": "86db1f8131d7d993c3161ffc8d32d453f7a1bb4d",
-                "shasum": ""
             },
             "require": {
                 "fleetbase/core-api": "^2.0",
@@ -2692,14 +2644,8 @@
             "version": "0.5.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/storefront.git",
+                "url": "https://github.com/samriqobth/storefront.git",
                 "reference": "1b6c0b07a850e8253ec6609632b9af8165a0c3f5"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/storefront/zipball/1b6c0b07a850e8253ec6609632b9af8165a0c3f5",
-                "reference": "1b6c0b07a850e8253ec6609632b9af8165a0c3f5",
-                "shasum": ""
             },
             "require": {
                 "fleetbase/core-api": "^2.0",
@@ -2776,14 +2722,8 @@
             "version": "6.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/laravel-twilio.git",
+                "url": "https://github.com/samriqobth/laravel-twilio.git",
                 "reference": "709f273e14ba51ee31276e24cfe39f556e889f9a"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/laravel-twilio/zipball/709f273e14ba51ee31276e24cfe39f556e889f9a",
-                "reference": "709f273e14ba51ee31276e24cfe39f556e889f9a",
-                "shasum": ""
             },
             "require": {
                 "php": ">=8.1",
@@ -2853,14 +2793,8 @@
             "version": "0.1.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/valhalla.git",
+                "url": "https://github.com/samriqobth/valhalla.git",
                 "reference": "59cccd45c8ed7bc9e0049911d7a4c422362d618c"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/valhalla/zipball/59cccd45c8ed7bc9e0049911d7a4c422362d618c",
-                "reference": "59cccd45c8ed7bc9e0049911d7a4c422362d618c",
-                "shasum": ""
             },
             "require": {
                 "fleetbase/core-api": "^2.0",
@@ -2919,14 +2853,8 @@
             "version": "0.1.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/fleetbase/vroom.git",
+                "url": "https://github.com/samriqobth/vroom.git",
                 "reference": "3dd29cd0b9c0dd22aef83fdfe1a62248c09fb2bb"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/fleetbase/vroom/zipball/3dd29cd0b9c0dd22aef83fdfe1a62248c09fb2bb",
-                "reference": "3dd29cd0b9c0dd22aef83fdfe1a62248c09fb2bb",
-                "shasum": ""
             },
             "require": {
                 "fleetbase/core-api": "^2.0",
@@ -19364,5 +19292,5 @@
         "php": ">=8.2 <8.5"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
