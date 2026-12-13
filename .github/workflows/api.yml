@@ -67,10 +67,12 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: '8.4'
           extensions: mbstring, xml, gd, zip, pdo_mysql, redis, sockets, intl, bcmath, gmp, geos
@@ -83,18 +85,8 @@ jobs:
 
       - name: Configure Composer auth for GitHub
         env:
-          # Falls back to the run's built-in token when _GITHUB_AUTH_TOKEN is not
-          # set (forks, client repos). api/composer.json resolves only public
-          # dists plus registry.fleetbase.io, which does not use github-oauth, so
-          # GITHUB_TOKEN is enough here and lifts the anonymous 60/hr API limit.
-          #
-          # The guard matters: writing an empty value still produces a
-          # `"github.com": ""` entry in auth.json, and Composer then sends an
-          # empty Bearer token and 401s on every dist download
-          # ("Could not authenticate against github.com"). With --no-interaction
-          # it cannot prompt and --prefer-dist disables the source fallback, so
-          # the install dies outright — strictly worse than no entry at all.
-          TOKEN: ${{ secrets._GITHUB_AUTH_TOKEN || secrets.GITHUB_TOKEN }}
+          # Use only the run's read-only GitHub token for public dependencies.
+          TOKEN: ${{ github.token }}
         run: |
           if [[ -n "$TOKEN" ]]; then
             composer config --global github-oauth.github.com "$TOKEN"
@@ -105,10 +97,12 @@ jobs:
       - name: Prepare environment file
         run: |
           [ -f .env ] || cp .env.example .env
-          php artisan key:generate --force || true
 
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Generate app key
+        run: php artisan key:generate --force
 
       # The extensions (api/extensions) are a Composer project of their own, resolved against the packages
       # core installs (fleetbase/core-platform, see api/extensions/README.md). A core lock change that an
@@ -144,15 +138,14 @@ jobs:
       - name: Generate coverage report
         run: composer coverage:baseline
 
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
+      - name: Upload coverage diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: api/coverage/clover.xml
-          disable_search: true
-          flags: api
           name: api-coverage
-          fail_ci_if_error: false
+          path: api/coverage/clover.xml
+          if-no-files-found: ignore
+          retention-days: 7
 
       # Coverage gate — blocking.
       #
@@ -224,10 +217,12 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: '8.4'
           extensions: mbstring, xml, gd, zip, pdo_mysql, redis, sockets, intl, bcmath, gmp, geos
@@ -240,8 +235,8 @@ jobs:
 
       - name: Configure Composer auth for GitHub
         env:
-          # See the guard in the test job: an empty token makes Composer 401.
-          TOKEN: ${{ secrets._GITHUB_AUTH_TOKEN || secrets.GITHUB_TOKEN }}
+          # Use the same read-only run token as the test job.
+          TOKEN: ${{ github.token }}
         run: |
           if [[ -n "$TOKEN" ]]; then
             composer config --global github-oauth.github.com "$TOKEN"
