@@ -3,7 +3,7 @@ variable "REGISTRY" { default = "" }
 variable "VERSION" { default = "latest" }
 variable "CACHE" { default = "" }
 variable "GCP" { default = false }
-variable "GITHUB_AUTH_KEY" { default = "" }
+variable "COMPOSER_GITHUB_TOKEN" { default = "" }
 // For an image that ships its extensions: "true" fetches their ready-built console files in the API image
 // (docker/Dockerfile, REGISTRY_FETCH_ENGINES). REGISTRY_SERVICE_URL names another registry than the default.
 variable "REGISTRY_FETCH_ENGINES" { default = "false" }
@@ -50,12 +50,14 @@ target "app" {
   ) : []
 
   args = {
-    GITHUB_AUTH_KEY        = "${GITHUB_AUTH_KEY}"
     REGISTRY_FETCH_ENGINES = "${REGISTRY_FETCH_ENGINES}"
     REGISTRY_SERVICE_URL   = "${REGISTRY_SERVICE_URL}"
   }
 
-  secret = notequal("", REGISTRY_TOKEN) ? ["id=registry_token,env=REGISTRY_TOKEN"] : []
+  secret = concat(
+    notequal("", COMPOSER_GITHUB_TOKEN) ? ["id=github_token,env=COMPOSER_GITHUB_TOKEN"] : [],
+    notequal("", REGISTRY_TOKEN) ? ["id=registry_token,env=REGISTRY_TOKEN"] : []
+  )
 
   cache-from = notequal("", CACHE) ? ["${CACHE}"] : []
   cache-to   = notequal("", CACHE) ? ["${CACHE},mode=max,ignore-error=true"] : []
@@ -98,6 +100,11 @@ target "fleetbase-console-builder" {
 }
 
 target "fleetbase-api" {
+  secret = concat(
+    notequal("", COMPOSER_GITHUB_TOKEN) ? ["id=github_token,env=COMPOSER_GITHUB_TOKEN"] : [],
+    notequal("", REGISTRY_TOKEN) ? ["id=registry_token,env=REGISTRY_TOKEN"] : []
+  )
+  args = { REGISTRY_SERVICE_URL = "${REGISTRY_SERVICE_URL}" }
   context    = "./"
   dockerfile = "docker/Dockerfile"
   target     = "app-release"

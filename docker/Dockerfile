@@ -114,9 +114,6 @@ ENV FLEETBASE_VERSION=0.9.6
 ARG ENVIRONMENT=production
 ENV APP_ENV=$ENVIRONMENT
 
-# Setup github auth
-ARG GITHUB_AUTH_KEY
-
 # Copy Caddyfile
 COPY --chown=www-data:www-data ./Caddyfile $CADDYFILE_PATH
 
@@ -133,9 +130,6 @@ RUN export FLEETBASE_INSTANCE_ID=$(cat /fleetbase/api/.fleetbase-id) && \
 # Set working directory
 WORKDIR /fleetbase/api
 
-# If GITHUB_AUTH_KEY is provided, create auth.json with it
-RUN if [ -n "$GITHUB_AUTH_KEY" ]; then echo "{\"github-oauth\": {\"github.com\": \"$GITHUB_AUTH_KEY\"}}" > auth.json; fi
-
 # Prepare composer cache directory
 RUN mkdir -p /var/www/.cache/composer && chown -R www-data:www-data /var/www/.cache/composer
 
@@ -143,7 +137,9 @@ RUN mkdir -p /var/www/.cache/composer && chown -R www-data:www-data /var/www/.ca
 COPY --chown=www-data:www-data ./api/composer.json ./api/composer.lock /fleetbase/api/
 
 # Pre-install Composer dependencies
-RUN su www-data -s /bin/sh -c "composer install --no-scripts --optimize-autoloader --no-dev --no-cache"
+RUN --mount=type=secret,id=github_token,uid=33,mode=0400 \
+    --mount=type=bind,source=docker/scripts/extensions-composer-auth.php,target=/tmp/extensions-composer-auth.php \
+  su www-data -s /bin/sh -c 'auth="$(php /tmp/extensions-composer-auth.php)" || exit 1; if [ -n "$auth" ]; then export COMPOSER_AUTH="$auth"; fi; composer install --no-scripts --optimize-autoloader --no-dev --no-cache'
 
 # Fail the build if this image's FrankenPHP is older than the installed Octane requires. Octane would
 # otherwise delete the binary on startup and every app container would exit 127.
@@ -157,12 +153,10 @@ RUN --mount=type=bind,source=docker/scripts/assert-frankenphp-version.php,target
 COPY --chown=www-data:www-data ./api/extensions/composer.json ./api/extensions/composer.lock /fleetbase/api/extensions/
 COPY --chown=www-data:www-data ./api/scripts/extensions-core-platform.php /fleetbase/api/scripts/
 COPY --chown=www-data:www-data ./api/app/Support/Extensions/CorePlatform.php /fleetbase/api/app/Support/Extensions/
-# Credentials for this install (docker/scripts/extensions-composer-auth.php): core's GitHub token, which Composer
-# would not read from another project's auth.json, and the build secret `registry_token` as a bearer token for
-# the Registry Service, which private and paid extensions need. REGISTRY_SERVICE_URL names another registry
-# than registry.fleetbase.io. The token is mounted for this step only and is not kept in a layer.
+# Only the extensions install receives both credentials.
 ARG REGISTRY_SERVICE_URL=
-RUN --mount=type=secret,id=registry_token,mode=0444,required=false \
+RUN --mount=type=secret,id=github_token,uid=33,mode=0400 \
+    --mount=type=secret,id=registry_token,uid=33,mode=0400 \
     --mount=type=bind,source=docker/scripts/extensions-composer-auth.php,target=/tmp/extensions-composer-auth.php \
   su www-data -s /bin/sh -c 'auth="$(php /tmp/extensions-composer-auth.php)" || exit 1; if [ -n "$auth" ]; then export COMPOSER_AUTH="$auth"; fi; php scripts/extensions-core-platform.php && composer install --working-dir=extensions --no-scripts --optimize-autoloader --no-dev --no-cache'
 

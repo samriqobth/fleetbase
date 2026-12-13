@@ -87,7 +87,7 @@ jobs:
           docker build \
             --file docker/Dockerfile \
             --target app-release \
-            --build-arg GITHUB_AUTH_KEY="$COMPOSER_AUTH_TOKEN" \
+            --secret id=github_token,env=COMPOSER_AUTH_TOKEN \
             --tag fleetbase/fleetbase-api:erd \
             .
           docker tag fleetbase/fleetbase-api:erd fleetbase/fleetbase-api:latest
