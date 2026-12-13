@@ -9,6 +9,18 @@ const babelParser = require('recast/parsers/babel');
 const builders = recast.types.builders;
 const chokidar = require('chokidar');
 
+function compareNames(a, b) {
+    return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function writeIfChanged(file, content) {
+    if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content) {
+        return false;
+    }
+    fs.writeFileSync(file, content, 'utf8');
+    return true;
+}
+
 module.exports = {
     name: require('./package').name,
 
@@ -32,7 +44,7 @@ module.exports = {
  * @license AGPL-3.0-or-later
  */
 
-`;
+`.replace(/[ \t]+$/gm, '');
     },
 
     included() {
@@ -113,14 +125,9 @@ module.exports = {
     },
 
     async generateExtensionFiles() {
-        // Clean up old/stale extensions directory before generating new files
+        // Discover first and use a stable order independent of filesystem traversal.
+        const extensions = [...(await this.getExtensions())].sort((a, b) => compareNames(a.name, b.name));
         const extensionsDir = path.join(this.project.root, 'app', 'extensions');
-        if (fs.existsSync(extensionsDir)) {
-            console.log('[Fleetbase] Cleaning up old extensions directory...');
-            fs.rmSync(extensionsDir, { recursive: true, force: true });
-        }
-
-        const extensions = await this.getExtensions();
 
         if (extensions.length > 0) {
             console.log(`[Fleetbase] Discovered ${extensions.length} extension(s)`);
@@ -128,9 +135,6 @@ module.exports = {
                 console.log(`[Fleetbase]   - ${ext.name} (v${ext.version})`);
             });
             console.log('');
-
-            // Generate extension shims (only needed when extensions are present)
-            this.generateExtensionShims(extensions);
         } else {
             console.log('[Fleetbase] No extensions found — generating empty extension loader to satisfy module dependencies.');
         }
@@ -138,9 +142,20 @@ module.exports = {
         // Always generate loaders, router, and manifest so that
         // @fleetbase/console/extensions (app/extensions/index.js) always exists
         // and the build does not fail when zero extensions are installed.
+        const activeShims = this.generateExtensionShims(extensions);
         this.generateExtensionLoaders(extensions);
+        activeShims.add('index.js');
         this.generateRouter(extensions);
         this.generateExtensionsManifest(extensions);
+
+        // Remove only stale files owned by this generator. Recreating every shim
+        // needlessly invalidates the development watcher and build cache.
+        for (const entry of fs.readdirSync(extensionsDir, { withFileTypes: true })) {
+            const file = path.join(extensionsDir, entry.name);
+            if (entry.isFile() && entry.name.endsWith('.js') && !activeShims.has(entry.name) && fs.readFileSync(file, 'utf8').includes('AUTO-GENERATED FILE - DO NOT EDIT')) {
+                fs.unlinkSync(file);
+            }
+        }
     },
 
     getExtensions() {
@@ -151,6 +166,7 @@ module.exports = {
 
             return fg(['node_modules/*/package.json', 'node_modules/*/*/package.json'], { cwd })
                 .then((results) => {
+                    results.sort(compareNames);
                     for (let i = 0; i < results.length; i++) {
                         const packagePath = path.join(cwd, results[i]);
                         const packageJson = fs.readFileSync(packagePath);
@@ -176,7 +192,7 @@ module.exports = {
                         extensions.push(this.only(packageData, ['name', 'description', 'version', 'fleetbase', 'keywords', 'license', 'repository']));
                     }
 
-                    resolve(extensions);
+                    resolve(extensions.sort((a, b) => compareNames(a.name, b.name)));
                 })
                 .catch(reject);
         });
@@ -215,6 +231,7 @@ module.exports = {
             fs.mkdirSync(extensionsDir, { recursive: true });
         }
 
+        const activeShims = new Set();
         extensions.forEach((extension) => {
             const extensionPath = path.join(this.project.root, 'node_modules', extension.name, 'addon', 'extension.js');
 
@@ -227,9 +244,12 @@ module.exports = {
             const shimFile = path.join(extensionsDir, `${mountPath}.js`);
             const fileContent = this.getGeneratedFileHeader() + extensionContent;
 
-            fs.writeFileSync(shimFile, fileContent, 'utf8');
-            console.log(`[Fleetbase]   ✓ Generated app/extensions/${mountPath}.js`);
+            activeShims.add(path.basename(shimFile));
+            if (writeIfChanged(shimFile, fileContent)) {
+                console.log(`[Fleetbase]   ✓ Generated app/extensions/${mountPath}.js`);
+            }
         });
+        return activeShims;
     },
 
     generateExtensionLoaders(extensions) {
@@ -274,8 +294,9 @@ export default getExtensionLoader;
 `;
 
         const loadersFile = path.join(extensionsDir, 'index.js');
-        fs.writeFileSync(loadersFile, loadersContent, 'utf8');
-        console.log(`[Fleetbase]   ✓ Generated app/extensions/index.js`);
+        if (writeIfChanged(loadersFile, loadersContent)) {
+            console.log(`[Fleetbase]   ✓ Generated app/extensions/index.js`);
+        }
     },
 
     generateRouter(extensions) {
@@ -399,8 +420,9 @@ export default getExtensionLoader;
         const output = recast.print(ast, { quote: 'single' }).code;
         const routerFile = path.join(this.project.root, 'app/router.js');
         const fileContent = this.getGeneratedFileHeader() + output;
-        fs.writeFileSync(routerFile, fileContent);
-        console.log(`[Fleetbase]   ✓ Generated app/router.js`);
+        if (writeIfChanged(routerFile, fileContent)) {
+            console.log(`[Fleetbase]   ✓ Generated app/router.js`);
+        }
     },
 
     generateExtensionsManifest(extensions) {
@@ -417,8 +439,9 @@ export default getExtensionLoader;
         }));
 
         const manifestFile = path.join(publicDir, 'extensions.json');
-        fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2), 'utf8');
-        console.log(`[Fleetbase]   ✓ Generated public/extensions.json`);
+        if (writeIfChanged(manifestFile, JSON.stringify(manifest, null, 2))) {
+            console.log(`[Fleetbase]   ✓ Generated public/extensions.json`);
+        }
     },
 
     watchExtensionFiles() {

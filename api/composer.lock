@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b8d0d7ca8a8e68751b9ab98a28e8249e",
+    "content-hash": "9b162db06a057c16a0f2208189f72bf8",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -2118,10 +2118,10 @@
         {
             "name": "fleetbase/core-api",
             "version": "2.0.9",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/samriqobth/core-api.git",
-                "reference": "e20c10711d906e6115be2867441371b4329c3a5a"
+            "dist": {
+                "type": "path",
+                "url": "../packages/core-api",
+                "reference": "480559c81505c6b43e19f033f1d165fac925870d"
             },
             "require": {
                 "aaronfrancis/fast-paginate": "^2.0",
@@ -2258,7 +2258,10 @@
                 "fleetbase",
                 "logistics platform"
             ],
-            "time": "2026-12-13T05:56:14+00:00"
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "fleetbase/countries",
@@ -2386,10 +2389,10 @@
         {
             "name": "fleetbase/fleetops-api",
             "version": "0.7.5",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/samriqobth/fleetops.git",
-                "reference": "a672cd15f38199ae8f32e392a54e08c24999613f"
+            "dist": {
+                "type": "path",
+                "url": "../packages/fleetops",
+                "reference": "f1f033a359b68c60a11f5d8a282826c7e8ed3714"
             },
             "require": {
                 "barryvdh/laravel-dompdf": "^3.1",
@@ -2442,7 +2445,47 @@
                     "Fleetbase\\FleetOps\\Seeders\\": "server/seeders/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Fleetbase\\Tests\\": "server/tests/"
+                }
+            },
+            "scripts": {
+                "coverage:baseline": [
+                    "@test:coverage:clover",
+                    "@coverage:summary"
+                ],
+                "coverage:check": [
+                    "@test:coverage:clover",
+                    "php scripts/coverage-summary.php coverage/clover.xml --fail-under=100"
+                ],
+                "coverage:summary": [
+                    "php scripts/coverage-summary.php coverage/clover.xml"
+                ],
+                "lint": [
+                    "php-cs-fixer fix -v"
+                ],
+                "test:lint": [
+                    "php-cs-fixer fix -v --dry-run"
+                ],
+                "test:coverage": [
+                    "php scripts/coverage-runner.php --coverage --coverage-text --colors=always"
+                ],
+                "test:coverage:clover": [
+                    "mkdir -p coverage && php scripts/coverage-file-runner.php --coverage-clover=coverage/clover.xml --colors=always"
+                ],
+                "test:types": [
+                    "phpstan analyse --ansi --memory-limit=4G"
+                ],
+                "test:unit": [
+                    "php scripts/pest-file-runner.php --colors=always"
+                ],
+                "test": [
+                    "@test:lint",
+                    "@test:types",
+                    "@test:unit"
+                ]
+            },
             "license": [
                 "AGPL-3.0-or-later"
             ],
@@ -2464,11 +2507,10 @@
                 "last-mile",
                 "tms"
             ],
-            "support": {
-                "issues": "https://github.com/fleetbase/fleetops/issues",
-                "source": "https://github.com/fleetbase/fleetops/tree/v0.7.5"
-            },
-            "time": "2026-12-10T05:15:55+00:00"
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "fleetbase/laravel-mysql-spatial",
