@@ -1,6 +1,6 @@
 # BTHWANI security reporting
 
-Do not disclose security findings, credentials, customer data, or exploit details in public issues, pull requests, logs, or discussions. Use an authorized private reporting channel with the BTHWANI owner or maintainers. If no verified private channel is available, request a private reporting route without disclosing the finding. Test only systems and data within your authorization. Keep reports factual and limited to the information needed to reproduce the issue safely.
+Do not disclose security findings, credentials, customer data, or exploit details in public issues, pull requests, logs, or discussions. Use [GitHub private vulnerability reporting for BTHWANI](https://github.com/samriqobth/platform/security/advisories/new) or another verified private reporting channel with the authorized BTHWANI owner or maintainers. If no verified private channel is available, request a private reporting route without disclosing the finding. Test only systems and data within your authorization. Keep reports factual and limited to the information needed to reproduce the issue safely.
 
 BTHWANI's engineering instructions are in [AGENTS.md](AGENTS.md). The original Fleetbase security guidance below is retained for upstream provenance. Its email address, scope exclusions, response times, confidentiality and legal commitments are Fleetbase's statements, not commitments or reporting destinations for BTHWANI. No additional legal terms or response guarantees are established here.
 
