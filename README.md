@@ -1,6 +1,6 @@
 # BTHWANI platform
 
-BTHWANI develops a multi-service product on the Fleetbase foundation. This repository is the integration and engineering entry point; the [BTHWANI organization](https://github.com/orgs/samriqobth/repositories) holds the owning components and applications. Start with [engineering instructions](AGENTS.md), [product direction](docs/PRODUCT.md) and [development procedures](docs/DEVELOPMENT.md) and [baseline execution plan](docs/BASELINE_PLAN.md). The Fleetbase material below describes the original upstream project, not verified BTHWANI capabilities, support commitments or release status.
+BTHWANI develops a multi-service product on the Fleetbase foundation. This repository is the integration and engineering entry point; the [BTHWANI organization](https://github.com/orgs/samriqobth/repositories) holds the owning components and applications. Start with [engineering instructions](AGENTS.md), [product direction](docs/PRODUCT.md), [development procedures](docs/DEVELOPMENT.md) and [baseline execution plan](docs/BASELINE_PLAN.md). The Fleetbase material below describes the original upstream project, not verified BTHWANI capabilities, support commitments or release status.
 
 ---
 
