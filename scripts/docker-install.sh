@@ -676,7 +676,7 @@ if ! $NON_INTERACTIVE; then
   if [[ ! "$(lower "${ADMIN_YN:-y}")" =~ ^n ]]; then
     ADMIN_ARGS=()
     $CONFIG_MAIL && ADMIN_ARGS+=(--notify)
-    if bash "$PROJECT_ROOT/deploy/production/create-admin.sh" ${ADMIN_ARGS[@]+"${ADMIN_ARGS[@]}"}; then
+    if bash "$PROJECT_ROOT/scripts/create-admin.sh" ${ADMIN_ARGS[@]+"${ADMIN_ARGS[@]}"}; then
       ADMIN_CREATED=true
       success "First account created"
     else
