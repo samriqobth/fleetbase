@@ -106,3 +106,6 @@ jobs:
 
       - name: Build (production)
         run: pnpm exec ember build --environment production
+
+      - name: Verify dependency inputs remain unchanged
+        run: git diff --exit-code HEAD -- package.json pnpm-lock.yaml pnpm-workspace.yaml

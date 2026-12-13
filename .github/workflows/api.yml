@@ -98,6 +98,9 @@ jobs:
         run: |
           [ -f .env ] || cp .env.example .env
 
+      - name: Validate core manifest and lock
+        run: composer validate --no-check-publish --no-check-all
+
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
@@ -131,6 +134,9 @@ jobs:
       # extensions resolved against the previous core.
       - name: Check the stacks' extensions locks are current with core
         run: ../.github/scripts/stack-extensions.sh check
+
+      - name: Verify the install preserved the committed dependency inputs
+        run: git diff --exit-code HEAD -- composer.json composer.lock extensions/composer.json extensions/composer.lock
 
       - name: Run tests
         run: composer test:unit
@@ -247,6 +253,9 @@ jobs:
       - name: Prepare environment file
         run: '[ -f .env ] || cp .env.example .env'
 
+      - name: Validate core manifest and lock
+        run: composer validate --no-check-publish --no-check-all
+
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
@@ -257,6 +266,9 @@ jobs:
         run: |
           php scripts/extensions-core-platform.php
           composer install --prefer-dist --no-progress --no-interaction --working-dir=extensions
+
+      - name: Verify the install preserved the committed dependency inputs
+        run: git diff --exit-code HEAD -- composer.json composer.lock extensions/composer.json extensions/composer.lock
 
       - name: Generate app key
         run: php artisan key:generate --force
