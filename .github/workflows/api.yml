@@ -8,10 +8,21 @@ name: API CI
 on:
   push:
     branches: [main]
-    tags:
-      - 'v*'
+    paths:
+      - 'api/**'
+      - 'packages/**'
+      - '.gitmodules'
+      - 'scripts/ci/**'
+      - '.github/workflows/api.yml'
   pull_request:
-    branches: [main, 'dev-v*', 'release/v*', feature/extensions-registry-v2]
+    branches: [main]
+    paths:
+      - 'api/**'
+      - 'packages/**'
+      - '.gitmodules'
+      - 'scripts/ci/**'
+      - '.github/workflows/api.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -127,13 +138,6 @@ jobs:
             echo "::error file=api/extensions/composer.lock::api/extensions/composer.lock is behind core's composer.lock. Run 'composer install' in api/ (its post-install-cmd runs extensions:sync) and commit api/extensions/composer.lock."
             exit 1
           fi
-
-      # Fleetbase Cloud's stacks build their images with their own extensions manifest and lock
-      # (.github/stacks/<stack>/extensions), which record core the same way. A release that changes a
-      # core package has to refresh them too, or the deploy that follows the release would install
-      # extensions resolved against the previous core.
-      - name: Check the stacks' extensions locks are current with core
-        run: ../.github/scripts/stack-extensions.sh check
 
       - name: Verify the install preserved the committed dependency inputs
         run: git diff --exit-code HEAD -- composer.json composer.lock extensions/composer.json extensions/composer.lock

@@ -8,10 +8,21 @@ name: Console CI
 on:
   push:
     branches: [main]
-    tags:
-      - 'v*'
+    paths:
+      - 'console/**'
+      - 'packages/**'
+      - '.gitmodules'
+      - 'scripts/package-linker*'
+      - '.github/workflows/console.yml'
   pull_request:
-    branches: [main, 'dev-v*', 'release/v*', feature/extensions-registry-v2]
+    branches: [main]
+    paths:
+      - 'console/**'
+      - 'packages/**'
+      - '.gitmodules'
+      - 'scripts/package-linker*'
+      - '.github/workflows/console.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -104,7 +115,7 @@ jobs:
       - name: Report coverage threshold
         run: pnpm run coverage:check -- --fail-under=100
 
-      - name: Build (production)
+      - name: Compile optimized application (no deployment)
         run: pnpm exec ember build --environment production
 
       - name: Verify dependency inputs remain unchanged
