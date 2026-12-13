@@ -279,6 +279,8 @@ jobs:
         # reaches the API only through this build, so a stack always builds. Pulling instead ran
         # the published image's packages and tested the last release, not the branch.
         if: ${{ inputs.build-from-source || steps.stack.outputs.build_from_source == 'true' || steps.stack.outputs.enabled == 'true' }}
+        env:
+          COMPOSER_GITHUB_TOKEN: ${{ secrets._GITHUB_AUTH_TOKEN }}
         run: |
           dockerfile=docker/Dockerfile
           if [[ "${{ steps.stack.outputs.enabled }}" == "true" ]]; then
@@ -287,7 +289,7 @@ jobs:
           docker build \
             --file "$dockerfile" \
             --target app-release \
-            --build-arg GITHUB_AUTH_KEY="${{ secrets._GITHUB_AUTH_TOKEN }}" \
+            --secret id=github_token,env=COMPOSER_GITHUB_TOKEN \
             --tag fleetbase/fleetbase-api:latest \
             .
 

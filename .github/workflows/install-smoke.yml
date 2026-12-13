@@ -62,11 +62,13 @@ jobs:
       # crash-loops outside AWS (e.g. in CI).
       - name: Build API image from source
         if: steps.auth.outputs.available == 'true'
+        env:
+          COMPOSER_GITHUB_TOKEN: ${{ secrets._GITHUB_AUTH_TOKEN }}
         run: |
           docker build \
             --file docker/Dockerfile \
             --target app-release \
-            --build-arg GITHUB_AUTH_KEY="${{ secrets._GITHUB_AUTH_TOKEN }}" \
+            --secret id=github_token,env=COMPOSER_GITHUB_TOKEN \
             --tag fleetbase/fleetbase-api:latest \
             .
 

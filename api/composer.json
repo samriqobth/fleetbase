@@ -20,7 +20,7 @@
     "require": {
         "appstract/laravel-opcache": "^4.0",
         "fleetbase/ai": "^0.1.0",
-        "fleetbase/core-api": "^2.0.8",
+        "fleetbase/core-api": "^2.0.9",
         "fleetbase/countries": "0.9.2",
         "fleetbase/customer-portal-api": "^0.1.0",
         "fleetbase/fleetops-api": "^0.7.5",

@@ -1,22 +1,5 @@
 <?php
 
-use Illuminate\Support\Str;
-
-$redis_host = env('REDIS_HOST', '127.0.0.1');
-$redis_database = env('REDIS_DATABASE', '0');
-$redis_password = env('REDIS_PASSWORD', null);
-
-if ($cacheUrl = getenv('CACHE_URL')) {
-    $url = parse_url($cacheUrl);
-
-    $redis_host = $url['host'];
-    if (isset($url['pass'])) {
-        $redis_password = $url['pass'];
-    }
-    $redis_database = isset($url['path']) ? substr($url['path'], 1) : 'cache';
-}
-
-
 return [
 
     /*
@@ -74,41 +57,7 @@ return [
     |
     */
 
-    'redis' => [
-        'client' => env('REDIS_CLIENT', 'phpredis'),
-
-        'options' => [
-            'cluster' => env('REDIS_CLUSTER', 'redis'),
-            'prefix' => env('REDIS_PREFIX', Str::slug(env('APP_NAME', 'fleetbase'), '_') . '_database_'),
-        ],
-
-        'default' => [
-            'host' => $redis_host,
-            'password' => $redis_password,
-            'port' => env('REDIS_PORT', 6379),
-            'database' => $redis_database,
-        ],
-
-        'sql' => [
-            'host' => $redis_host,
-            'password' => $redis_password,
-            'port' => env('REDIS_PORT', 6379),
-            'database' => $redis_database . '_sql_cache',
-        ],
-
-        'cache' => [
-            'host' => $redis_host,
-            'password' => $redis_password,
-            'port' => env('REDIS_PORT', 6379),
-            'database' => $redis_database . '_cache',
-        ],
-
-        'geocode-cache' => [
-            'host' => $redis_host,
-            'password' => $redis_password,
-            'port' => env('REDIS_PORT', 6379),
-            'database' => $redis_database . '_geocode_cache',
-        ],
-    ],
-
+    // Suppress Laravel's default Redis map so CoreServiceProvider can supply
+    // every connection from fleetbase/core-api without a partial override.
+    'redis' => [],
 ];

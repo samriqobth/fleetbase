@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1dd7bfccb45f740b6bc18bf39b6c5775",
+    "content-hash": "8c727e800dad928f8c139348a301591e",
     "packages": [
         {
             "name": "aaronfrancis/fast-paginate",
@@ -2033,11 +2033,11 @@
         },
         {
             "name": "fleetbase/core-api",
-            "version": "2.0.8",
+            "version": "2.0.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/samriqobth/core-api.git",
-                "reference": "7e06d9c47c8ea7fc0a12c7858be93df46d2dcc04"
+                "reference": "e20c10711d906e6115be2867441371b4329c3a5a"
             },
             "require": {
                 "aaronfrancis/fast-paginate": "^2.0",
@@ -2115,7 +2115,47 @@
                     "Fleetbase\\Seeders\\": "seeders/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Fleetbase\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "coverage:baseline": [
+                    "@test:coverage:clover",
+                    "@coverage:summary"
+                ],
+                "coverage:summary": [
+                    "php scripts/coverage-summary.php coverage/clover.xml"
+                ],
+                "lint": [
+                    "php-cs-fixer fix -v"
+                ],
+                "test:coverage": [
+                    "php scripts/coverage-runner.php --coverage --coverage-text --colors=always"
+                ],
+                "test:coverage:clover": [
+                    "mkdir -p coverage && php scripts/coverage-runner.php --coverage-clover=coverage/clover.xml --colors=always"
+                ],
+                "test:date-drift": [
+                    "php scripts/check-test-date-drift.php"
+                ],
+                "test:lint": [
+                    "php-cs-fixer fix -v --dry-run"
+                ],
+                "test:types": [
+                    "phpstan analyse --ansi --memory-limit=-1"
+                ],
+                "test:unit": [
+                    "php -d memory_limit=512M vendor/bin/pest --colors=always"
+                ],
+                "test": [
+                    "@test:lint",
+                    "@test:date-drift",
+                    "@test:types",
+                    "@test:unit"
+                ]
+            },
             "license": [
                 "AGPL-3.0-or-later"
             ],
@@ -2134,11 +2174,7 @@
                 "fleetbase",
                 "logistics platform"
             ],
-            "support": {
-                "issues": "https://github.com/fleetbase/core-api/issues",
-                "source": "https://github.com/fleetbase/core-api/tree/v2.0.8"
-            },
-            "time": "2026-12-11T10:33:14+00:00"
+            "time": "2026-12-13T05:56:14+00:00"
         },
         {
             "name": "fleetbase/countries",

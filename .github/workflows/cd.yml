@@ -10,7 +10,6 @@ concurrency:
 
 env:
   PROJECT: ${{ secrets.PROJECT }}
-  GITHUB_AUTH_KEY: ${{ secrets._GITHUB_AUTH_TOKEN }}
 
 jobs:
   setup:
@@ -80,7 +79,7 @@ jobs:
         env:
           REGISTRY: ${{ steps.login-ecr.outputs.registry }}/${{ env.PROJECT }}-${{ env.STACK }}
           VERSION: ${{ env.VERSION }}
-          GITHUB_AUTH_KEY: ${{ env.GITHUB_AUTH_KEY }}
+          COMPOSER_GITHUB_TOKEN: ${{ secrets._GITHUB_AUTH_TOKEN }}
           CACHE: type=gha
           # The image ships its extensions (api/extensions), installed from the Registry Service:
           # REGISTRY_TOKEN is this environment's registry token (an instance token, or a personal token
