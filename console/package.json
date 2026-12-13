@@ -23,9 +23,10 @@
         "lint:intl": "fleetbase-intl-lint",
         "start": "ember serve",
         "start:dev": "ember serve --environment development",
-        "test": "concurrently \"npm:lint\" \"npm:test:*\" --names \"lint,test:\"",
-        "test:ember": "ember test",
-        "test:ember:coverage": "COVERAGE=true ember test",
+        "test": "concurrently \"npm:lint\" \"npm:test:ember:coverage\" --names \"lint,test\"",
+        "test:generator": "node --test lib/fleetbase-extensions-generator/test/generation.test.cjs",
+        "test:ember": "node --test lib/fleetbase-extensions-generator/test/generation.test.cjs && ember test",
+        "test:ember:coverage": "node --test lib/fleetbase-extensions-generator/test/generation.test.cjs && COVERAGE=true ember test",
         "coverage:check": "node scripts/coverage-check.mjs"
     },
     "ember-addon": {
