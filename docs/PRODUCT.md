@@ -30,5 +30,5 @@ Assess the best existing implementation per responsibility. Extend native owners
 
 - [Current organization](https://github.com/orgs/samriqobth/repositories) — implementation and delivery authority.
 - [Fleetbase upstream](https://github.com/fleetbase/fleetbase) — original source and update reference.
-- [Sambthwani](https://github.com/bthwani2-boop/Sambthwani) and [Samrim](https://github.com/bthwani2-boop/samrim) — historical knowledge and candidate requirements, subject to rights review.
+- [Sambthwani](https://github.com/bthwani3-netizen/Sambthwani) and [Samrim](https://github.com/bthwani3-netizen/samrim) — historical knowledge and candidate requirements, subject to rights review.
 - [Laravel Referrals](https://github.com/pdazcom/laravel-referrals), [RefRef](https://github.com/amicalhq/refref), [Laravel Affiliate](https://github.com/a2zwebltd/laravel-affiliate), [AffiliateTracking](https://github.com/thebigasif/affiliate-tracking), [OpenPartner](https://github.com/getcoherence/openpartner), [Dub](https://github.com/dubinc/dub.link), [MicroPowerManager Field App](https://github.com/EnAccess/micropowermanager-field-app) — marketer research candidates only, not approved dependencies. Recheck availability, license, compatibility and actual behavior; discover better alternatives as needed.
