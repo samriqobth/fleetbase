@@ -4,22 +4,24 @@ This is the operating entry point, not a setup mandate or progress log. Use the 
 
 ## Existing development environment
 
-Lenovo is the source, development/build/test and runtime host; Surface is the control, browser and physical-device preview workstation. Use approved SSH access (the existing developer alias on Surface is `lenovo-dev`); use a separate authorized administrative route only when needed. Avoid redundant source mirrors, mandatory IDEs, duplicate runtimes or broad access grants. Cloud staging/production is a separate future environment.
+Lenovo is the source, development/build/test and runtime host; Surface is the control, browser and physical-device preview workstation. Use the existing approved SSH alias `lenovo` from Surface, with the unified Lenovo account. Use authorized administrative commands only when necessary for development and operations. Avoid redundant source mirrors, mandatory IDEs, duplicate runtimes or broad access grants. Cloud staging/production is a separate future environment.
 
-The current Lenovo developer workspace is `~/bthwani-workspace`. Directory names retain the original layout to avoid breaking mounts; GitHub destinations use BTHWANI's actual repository names:
+The current Lenovo workspace is `~/bthwani-workspace`. Checkout directory names match their GitHub repository names. Preserve container paths and package names.
 
 | Local directory | Repository in samriqobth |
 | --- | --- |
-| fleetbase | platform |
-| navigator-app | captain-app |
-| storefront-app | customer-app |
-| passenger-app | rider-app |
-| storefront-web | customer-web |
+| platform | platform |
+| captain-app | captain-app |
+| customer-app | customer-app |
+| rider-app | rider-app |
+| customer-web | customer-web |
 | showcase | showcase |
-| fleetbase/packages/* | owning engine repositories, per .gitmodules |
+| platform/packages/* | owning engine repositories, per .gitmodules |
+| registry | registry (extension distribution candidate) |
+| tools/gantry | gantry (operations and recovery candidate) |
 | libraries/* and tools/* | owning library/tool repositories |
 
-Confirm current branch, status and origin with native Git before writing. Inspect existing worktrees and running jobs; do not reset, clean or overwrite local work to synchronize. Use the existing authorized delivery route; do not widen a read-only deploy key or copy secrets between devices. Preserve pinned submodule commits, upstream remotes and dependency manifests. Fetch/verify each affected dependency before integrating; do not assume all components track the same SDK version.
+Confirm current branch, status and origin with native Git before writing. Inspect existing worktrees and running jobs; do not reset, clean or overwrite local work to synchronize. Use native Git and GitHub CLI on both devices with the dedicated BTHWANI account `bthwani2-boop`, independently authenticated per device. Use HTTPS with the native CLI credential helper at host level, not a per-repository credential. The account covers the organization and its current and future repositories. Check `gh api user --jq .login`, `gh auth status` and `git remote get-url origin` before delivery; keep tokens out of Git, logs and containers. Renew authorization through the official device flow if needed. Never request `delete_repo` or delete or transfer repositories or the organization. The absence of that scope does not remove the owner’s destructive capabilities through other routes. Do not bypass protection, change visibility, spend or expose credentials. Retire legacy deploy-key overrides only after their consumers have been verified; retain any keys with unverified dependencies. Preserve pinned submodule commits, upstream remotes and dependency manifests. Fetch/verify each affected dependency before integrating; do not assume all components track the same SDK version.
 
 ## Source runtime and preview
 

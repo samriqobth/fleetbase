@@ -64,6 +64,11 @@ services:
     environment:
       DATABASE_URL: "mysql://root@database/fleetbase"
       QUEUE_CONNECTION: redis
+      # External registration requires explicit opt-in on every API process.
+      REGISTRY_AUTO_REGISTER: ${REGISTRY_AUTO_REGISTER:-false}
+      REGISTRY_CLOUD_AUTO_REGISTER: ${REGISTRY_CLOUD_AUTO_REGISTER:-false}
+      REGISTRY_AUTO_REGISTER_OWNER: ${REGISTRY_AUTO_REGISTER_OWNER:-ask}
+      ROUTING_AUTO_REGISTER: ${ROUTING_AUTO_REGISTER:-false}
       CACHE_DRIVER: redis
       CACHE_PATH: /fleetbase/api/storage/framework/cache
       CACHE_URL: tcp://cache
@@ -98,6 +103,11 @@ services:
     environment:
       DATABASE_URL: "mysql://root@database/fleetbase"
       QUEUE_CONNECTION: redis
+      # External registration requires explicit opt-in on every API process.
+      REGISTRY_AUTO_REGISTER: ${REGISTRY_AUTO_REGISTER:-false}
+      REGISTRY_CLOUD_AUTO_REGISTER: ${REGISTRY_CLOUD_AUTO_REGISTER:-false}
+      REGISTRY_AUTO_REGISTER_OWNER: ${REGISTRY_AUTO_REGISTER_OWNER:-ask}
+      ROUTING_AUTO_REGISTER: ${ROUTING_AUTO_REGISTER:-false}
       CACHE_DRIVER: redis
       CACHE_PATH: /fleetbase/api/storage/framework/cache
       CACHE_URL: tcp://cache
@@ -137,6 +147,11 @@ services:
       ENVIRONMENT: development
       DATABASE_URL: "mysql://root@database/fleetbase"
       QUEUE_CONNECTION: redis
+      # External registration requires explicit opt-in on every API process.
+      REGISTRY_AUTO_REGISTER: ${REGISTRY_AUTO_REGISTER:-false}
+      REGISTRY_CLOUD_AUTO_REGISTER: ${REGISTRY_CLOUD_AUTO_REGISTER:-false}
+      REGISTRY_AUTO_REGISTER_OWNER: ${REGISTRY_AUTO_REGISTER_OWNER:-ask}
+      ROUTING_AUTO_REGISTER: ${ROUTING_AUTO_REGISTER:-false}
       CACHE_DRIVER: redis
       CACHE_PATH: /fleetbase/api/storage/framework/cache
       CACHE_URL: tcp://cache
